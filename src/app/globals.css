@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* تعريف ألوان مخصصة للمنصة التعليمية */
+  --color-brand-primary: #1d4ed8;    /* Blue 700 */
+  --color-brand-secondary: #4338ca;  /* Indigo 700 */
+  --color-accent: #059669;           /* Emerald 600 */
+  
+  /* إعدادات الخطوط لتدعم اللغة العربية بشكل جميل */
+  --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* إعدادات الخطوط العامة */
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900 min-h-screen;
+    font-family: var(--font-sans);
+  }
+}
+
+/* تنسيقات مخصصة للعناصر التعليمية */
+@layer components {
+  .lesson-card {
+    @apply bg-white p-6 rounded-2xl border border-slate-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+  
+  .btn-primary {
+    @apply bg-brand-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-secondary transition-colors shadow-lg shadow-blue-200 active:scale-95;
+  }
+  
+  /* دعم اتجاه النص من اليمين لليسار */
+  .rtl-grid {
+    direction: rtl;
+  }
+}
+
+/* إخفاء شريط التمرير للمتصفحات المختلفة مع الحفاظ على الوظيفة */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
